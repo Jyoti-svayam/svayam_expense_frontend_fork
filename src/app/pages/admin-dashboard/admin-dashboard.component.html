@@ -181,7 +181,7 @@
             <span class="admin-expense-add-actions">
               <button mat-stroked-button color="primary" type="button" class="action-btn" (click)="openAdminExpenseModal()">
                 <mat-icon>add</mat-icon>
-                Add expense
+                {{ 'admin.addExpense' | translate }}
               </button>
               <button
                 mat-stroked-button
@@ -189,7 +189,7 @@
                 class="action-btn action-btn--lite-green-expense"
                 (click)="openAdminExtraExpenseModal()">
                 <mat-icon>bolt</mat-icon>
-                Add extra expense
+                {{ 'admin.addExtraExpense' | translate }}
               </button>
             </span>
 
@@ -206,34 +206,34 @@
               <div
                 class="expense-audience-chips"
                 role="group"
-                aria-label="Filter expenses by audience">
+                [attr.aria-label]="'admin.filterAudienceAria' | translate">
                 <button
                   type="button"
                   class="expense-audience-chip"
                   [class.expense-audience-chip--active]="expenseAudience === 'employee'"
                   (click)="setExpenseAudience('employee')">
-                  Employees
+                  {{ 'admin.employeesChip' | translate }}
                 </button>
                 <button
                   type="button"
                   class="expense-audience-chip"
                   [class.expense-audience-chip--active]="expenseAudience === 'admin'"
                   (click)="setExpenseAudience('admin')">
-                  Admin
+                  {{ 'admin.adminChip' | translate }}
                 </button>
                 <button
                   type="button"
                   class="expense-audience-chip"
                   [class.expense-audience-chip--active]="expenseAudience === 'admin-extra'"
                   (click)="setExpenseAudience('admin-extra')">
-                  Admin-Extra
+                  {{ 'admin.adminExtraChip' | translate }}
                 </button>
                 <button
                   type="button"
                   class="expense-audience-chip"
                   [class.expense-audience-chip--active]="expenseAudience === 'inactive-users'"
                   (click)="setExpenseAudience('inactive-users')">
-                  Inactive users
+                  {{ 'admin.inactiveUsersChip' | translate }}
                 </button>
               </div>
             </div>
