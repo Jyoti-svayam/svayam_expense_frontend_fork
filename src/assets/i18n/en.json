@@ -232,6 +232,7 @@
     "deleteConfirm": "Are you sure you want to delete this expense?",
     "cancel": "Cancel",
     "delete": "Delete",
+    "roleBadge": "Admin",
     "aiFabAria": "SvayamTracker AI Assistant",
     "aiOpenAria": "Open SvayamTracker AI Assistant",
     "aiCloseChatAria": "Close chat",

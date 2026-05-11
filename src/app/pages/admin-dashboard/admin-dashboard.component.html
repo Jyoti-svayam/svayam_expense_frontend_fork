@@ -643,11 +643,11 @@
           class="admin-ai-chat-chip-row"
           *ngFor="let s of aiChatSuggestions"
           [class.admin-ai-chat-chip-row--dismissed]="dismissedAiChatChipActions.has(s.action)">
-          <button type="button" class="admin-ai-chat-chip" (click)="onAiChatSuggestion(s)">{{ s.label }}</button>
+          <button type="button" class="admin-ai-chat-chip" (click)="onAiChatSuggestion(s)">{{ s.labelKey | translate }}</button>
           <button
             type="button"
             class="admin-ai-chat-chip-dismiss"
-            [attr.aria-label]="'Remove suggestion: ' + s.label"
+            [attr.aria-label]="chipDismissAria(s)"
             (click)="dismissAiChatChip(s.action, $event)">
             <span aria-hidden="true">×</span>
           </button>

@@ -261,6 +261,11 @@ export class AdminDashboardComponent implements OnInit, OnDestroy {
     return this.i18n.instant('admin.removeSuggestionWith', { label: this.i18n.instant(s.labelKey) });
   }
 
+  /** Shown in sidebar footer next to the user name. */
+  get adminRoleLabel(): string {
+    return this.i18n.instant('admin.roleBadge');
+  }
+
   get sectionTitle(): string {
     if (this.activeSection === 'budgets') {
       return this.i18n.instant('admin.sectionBudgetsTitle');
