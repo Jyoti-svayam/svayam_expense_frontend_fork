@@ -238,8 +238,6 @@
     "addBudget": "बजट जोड़ें",
     "users": "उपयोगकर्ता",
     "usersMetaHint": "कॉलम GET /api/admin/users-details से। इस स्क्रीन के लिए /api/meta/tables/users से यह पसंद करें।",
-<<<<<<< HEAD
-=======
     "searchEmployeesPlaceholder": "नाम, मोबाइल या ईमेल से खोजें…",
     "searchEmployeesAria": "नाम, मोबाइल या ईमेल से कर्मचारी खोजें",
     "sortNameAZ": "नाम: A से Z",
@@ -253,7 +251,6 @@
     "employeeToggleMissingId": "इस पंक्ति के लिए कर्मचारी ID नहीं मिली।",
     "employeeStatusUpdated": "कर्मचारी स्थिति अपडेट हो गई।",
     "employeeToggleFailed": "कर्मचारी स्थिति अपडेट नहीं हो सकी।",
->>>>>>> a397a1122902b465b58b07cdeff0cd3ffe4f6a19
     "entriesOnPage": "इस पृष्ठ पर {{n}} एंट्री",
     "userStatusToggle": "उपयोगकर्ता स्थिति टॉगल",
     "userId": "उपयोगकर्ता ID",

@@ -238,9 +238,7 @@
     "addBudget": "Add budget",
     "users": "Users",
     "usersMetaHint": "Columns from GET /api/admin/users-details (embedded metadata). Prefer this over /api/meta/tables/users for this screen.",
-<<<<<<< HEAD
-=======
-    "searchEmployeesPlaceholder": "Search by name, mobile or email…",
+   "searchEmployeesPlaceholder": "Search by name, mobile or email…",
     "searchEmployeesAria": "Search employees by name, mobile number, or email",
     "sortNameAZ": "Name: A–Z",
     "inactiveUsers": "Inactive employees",
@@ -253,7 +251,6 @@
     "employeeToggleMissingId": "Could not read employee id for this row.",
     "employeeStatusUpdated": "Employee status updated.",
     "employeeToggleFailed": "Could not update employee status.",
->>>>>>> a397a1122902b465b58b07cdeff0cd3ffe4f6a19
     "entriesOnPage": "{{n}} entries on this page",
     "userStatusToggle": "User status toggle",
     "userId": "User ID",
