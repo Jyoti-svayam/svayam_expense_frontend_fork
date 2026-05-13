@@ -11,7 +11,8 @@ export type DynamicTableCellControl =
   | 'userExpenseEdit'
   | 'userExpenseDelete'
   | 'userExpenseReceipt'
-  | 'expenseReceiptDownload';
+  | 'expenseReceiptDownload'
+  | 'employeeActiveToggle';
 
 /** Column definition — typically one object per API column. */
 export interface DynamicTableColumn {
@@ -44,6 +45,8 @@ export interface DynamicTableViewConfig {
   filterPlaceholder?: string;
   /** Default true. */
   showFilter?: boolean;
+  /** Default true. Set false to hide the Table ⇄ Card segmented toggle. */
+  showViewToggle?: boolean;
 }
 
 /** Emitted whenever page, sort, or (debounced) filter changes — use for server requests. */
@@ -54,3 +57,6 @@ export interface DynamicTableQuery {
   sortDirection: 'asc' | 'desc' | '';
   filter: string;
 }
+
+/** Two presentation modes for each table — switched via segmented control above the table. */
+export type DynamicTableViewMode = 'table' | 'card';

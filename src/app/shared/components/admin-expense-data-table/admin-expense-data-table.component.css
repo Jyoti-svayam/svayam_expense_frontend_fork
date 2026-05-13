@@ -2,10 +2,72 @@
   display: block;
 }
 
+/* ────── Header with toggle ────── */
+.admin-expense-table-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 0 0 10px;
+}
+
+.admin-expense-table__view-toggle.mat-button-toggle-group {
+  margin-left: auto;
+  border-radius: 10px;
+  border-color: var(--border, #e2e8f0);
+  background: var(--surface-muted, #f1f5f9);
+  box-shadow: none;
+}
+
+.admin-expense-table__view-toggle .mat-button-toggle {
+  background: transparent;
+  color: var(--text-muted, #64748b);
+  font-weight: 600;
+}
+
+.admin-expense-table__view-toggle .mat-button-toggle .mat-button-toggle-label-content {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 12px;
+  line-height: 32px;
+  font-size: 0.78rem;
+}
+
+.admin-expense-table__view-toggle .mat-button-toggle mat-icon {
+  font-size: 18px;
+  width: 18px;
+  height: 18px;
+  color: inherit;
+}
+
+.admin-expense-table__view-toggle .mat-button-toggle-checked {
+  background: var(--surface, #ffffff);
+  color: var(--primary-strong, #1d4ed8);
+  box-shadow: var(--shadow-soft, 0 4px 14px rgba(15, 23, 42, 0.06));
+}
+
+.admin-expense-table__view-toggle .mat-button-toggle-checked mat-icon {
+  color: var(--primary, #2563eb);
+}
+
+body.dark-theme .admin-expense-table__view-toggle.mat-button-toggle-group {
+  background: var(--surface-muted, #1e293b);
+  border-color: var(--border, #334155);
+}
+
+body.dark-theme .admin-expense-table__view-toggle .mat-button-toggle-checked {
+  background: var(--surface, #0f172a);
+  color: #93c5fd;
+}
+
+body.dark-theme .admin-expense-table__view-toggle .mat-button-toggle-checked mat-icon {
+  color: #93c5fd;
+}
+
 .table-loading {
   font-size: 0.875rem;
   color: var(--text-muted);
-  padding: 8px 0 12px;
 }
 
 .modern-table.dimmed {
@@ -94,3 +156,299 @@
   padding-top: 4px;
   border-top: 1px solid var(--border);
 }
+
+/* ────── Card view ────── */
+.admin-expense-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 12px;
+  padding: 4px 0 8px;
+  min-height: 60px;
+}
+
+.admin-expense-cards.dimmed {
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+.admin-expense-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 16px 15px 12px 18px;
+  border-radius: 14px;
+  border: 1px solid rgba(226, 232, 240, 0.92);
+  background:
+    radial-gradient(ellipse 115% 52% at 100% 0%, rgba(37, 99, 235, 0.055), transparent 58%),
+    radial-gradient(ellipse 85% 48% at 0% 100%, rgba(37, 99, 235, 0.03), transparent 55%),
+    linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+  box-shadow:
+    0 1px 1px rgba(15, 23, 42, 0.03),
+    0 8px 24px -12px rgba(15, 23, 42, 0.08);
+  box-sizing: border-box;
+  min-width: 0;
+  overflow: hidden;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.admin-expense-card::before {
+  content: '';
+  position: absolute;
+  top: 12px;
+  bottom: 12px;
+  left: 0;
+  width: 2px;
+  border-radius: 0 3px 3px 0;
+  background: linear-gradient(180deg, #60a5fa 0%, #3b82f6 50%, #2563eb 100%);
+  opacity: 0.72;
+}
+
+.admin-expense-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(37, 99, 235, 0.22);
+  box-shadow:
+    0 4px 8px -4px rgba(15, 23, 42, 0.06),
+    0 16px 36px -14px rgba(37, 99, 235, 0.14);
+}
+
+.admin-expense-card__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  padding-bottom: 12px;
+  margin-bottom: 2px;
+  border-bottom: 1px solid rgba(226, 232, 240, 0.85);
+}
+
+.admin-expense-card__title {
+  margin: 0;
+  font-size: 1.02rem;
+  font-weight: 700;
+  color: var(--text);
+  letter-spacing: -0.02em;
+  line-height: 1.28;
+  word-break: break-word;
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.admin-expense-card__amount {
+  flex-shrink: 0;
+  margin-top: 1px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--primary-strong, #1d4ed8);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  letter-spacing: -0.02em;
+  background: rgba(37, 99, 235, 0.09);
+  border: 1px solid rgba(37, 99, 235, 0.16);
+  line-height: 1.2;
+}
+
+.admin-expense-card__fields {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.admin-expense-card__row {
+  display: grid;
+  grid-template-columns: minmax(0, 38%) minmax(0, 1fr);
+  gap: 10px;
+  align-items: center;
+  padding: 6px 0;
+  border-bottom: none;
+}
+
+.admin-expense-card__row:last-child {
+  border-bottom: none;
+}
+
+.admin-expense-card__row dt {
+  margin: 0;
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  word-break: break-word;
+}
+
+.admin-expense-card__row dd {
+  margin: 0;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text);
+  word-break: break-word;
+  overflow-wrap: anywhere;
+  text-align: right;
+}
+
+.admin-expense-card__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 6px;
+  padding-top: 2px;
+  justify-content: flex-end;
+}
+
+.admin-expense-card__actions--toolbar {
+  margin-top: 8px;
+  padding: 12px 0 4px;
+  border-top: 1px solid rgba(226, 232, 240, 0.78);
+  background: linear-gradient(180deg, rgba(248, 250, 252, 0.72) 0%, rgba(255, 255, 255, 0) 92%);
+  border-radius: 0 0 2px 2px;
+}
+
+.admin-expense-card__actions .cell-link.mat-button {
+  min-width: auto !important;
+  min-height: 30px;
+  padding: 0 10px !important;
+  border-radius: 8px;
+  font-size: 0.78rem;
+}
+
+.admin-expense-card__chip.mat-button {
+  min-height: 26px !important;
+  padding: 0 10px !important;
+  border-radius: 999px !important;
+  font-size: 0.7rem !important;
+  font-weight: 600 !important;
+  color: #0f766e !important;
+  background: rgba(15, 118, 110, 0.14) !important;
+  border: 1px solid rgba(15, 118, 110, 0.32) !important;
+  transition:
+    background 0.15s ease,
+    color 0.15s ease,
+    border-color 0.15s ease;
+}
+
+.admin-expense-card__chip.mat-button:hover {
+  background: rgba(15, 118, 110, 0.22) !important;
+  border-color: rgba(13, 93, 86, 0.45) !important;
+  color: #0d5d56 !important;
+}
+
+body.dark-theme .admin-expense-card {
+  background:
+    radial-gradient(ellipse 115% 52% at 100% 0%, rgba(96, 165, 250, 0.09), transparent 58%),
+    radial-gradient(ellipse 85% 48% at 0% 100%, rgba(96, 165, 250, 0.05), transparent 55%),
+    linear-gradient(180deg, rgba(30, 41, 59, 0.95) 0%, rgba(15, 23, 42, 0.92) 100%);
+  border-color: rgba(96, 165, 250, 0.16);
+  box-shadow:
+    0 1px 1px rgba(0, 0, 0, 0.25),
+    0 10px 28px -12px rgba(0, 0, 0, 0.45);
+}
+
+body.dark-theme .admin-expense-card::before {
+  background: linear-gradient(180deg, #93c5fd 0%, #60a5fa 50%, #3b82f6 100%);
+  opacity: 0.72;
+}
+
+body.dark-theme .admin-expense-card:hover {
+  border-color: rgba(96, 165, 250, 0.35);
+  box-shadow:
+    0 4px 8px -4px rgba(0, 0, 0, 0.35),
+    0 16px 36px -14px rgba(96, 165, 250, 0.2);
+}
+
+body.dark-theme .admin-expense-card__head {
+  border-bottom-color: rgba(148, 163, 184, 0.18);
+}
+
+body.dark-theme .admin-expense-card__amount {
+  color: #bfdbfe;
+  background: rgba(96, 165, 250, 0.14);
+  border-color: rgba(96, 165, 250, 0.28);
+}
+
+body.dark-theme .admin-expense-card__actions--toolbar {
+  border-top-color: rgba(148, 163, 184, 0.18);
+  background: linear-gradient(180deg, rgba(15, 23, 42, 0.55) 0%, transparent 92%);
+}
+
+body.dark-theme .admin-expense-card__chip.mat-button {
+  color: #5eead4 !important;
+  background: rgba(45, 212, 191, 0.12) !important;
+  border-color: rgba(45, 212, 191, 0.32) !important;
+}
+
+body.dark-theme .admin-expense-card__chip.mat-button:hover {
+  background: rgba(45, 212, 191, 0.2) !important;
+  border-color: rgba(94, 234, 212, 0.45) !important;
+  color: #99f6e4 !important;
+}
+
+.admin-expense-cards__empty {
+  grid-column: 1 / -1;
+  margin: 0;
+  padding: 26px 12px;
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 0.95rem;
+}
+
+@media (max-width: 600px) {
+  .admin-expense-table__view-toggle.mat-button-toggle-group {
+    border-radius: 999px;
+  }
+
+  .admin-expense-table__view-toggle .mat-button-toggle .mat-button-toggle-label-content {
+    padding: 0 10px;
+    line-height: 30px;
+  }
+
+  .admin-expense-table__view-toggle-label {
+    display: none;
+  }
+
+  .admin-expense-cards {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .admin-expense-card {
+    padding: 12px 12px 10px;
+    border-radius: 10px;
+  }
+
+  .admin-expense-card__title,
+  .admin-expense-card__amount {
+    font-size: 0.9rem;
+  }
+
+  .admin-expense-card__row {
+    grid-template-columns: minmax(0, 42%) minmax(0, 1fr);
+    gap: 8px;
+    padding: 3px 0;
+  }
+
+  .admin-expense-card__row dt {
+    font-size: 0.64rem;
+  }
+
+  .admin-expense-card__row dd {
+    font-size: 0.8rem;
+  }
+
+  .admin-expense-card__actions .cell-link.mat-button {
+    font-size: 0.72rem;
+    min-height: 28px;
+    padding: 0 8px !important;
+  }
+
+  .admin-expense-card__chip.mat-button {
+    font-size: 0.68rem !important;
+    min-height: 24px !important;
+    padding: 0 9px !important;
+  }
