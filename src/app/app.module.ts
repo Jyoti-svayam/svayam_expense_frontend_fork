@@ -44,6 +44,8 @@ import { ExpenseDataTableComponent } from './shared/components/expense-data-tabl
 import { AdminExpenseDataTableComponent } from './shared/components/admin-expense-data-table/admin-expense-data-table.component';
 import { TranslatePipe } from './shared/pipes/translate.pipe';
 import { I18nService } from './core/services/i18n.service';
+import { AdminBudgetUpdateComponent } from './pages/admin-budget-update/admin-budget-update.component';
+
 
 export function lottiePlayerFactory(): typeof player {
   return player;
@@ -71,6 +73,7 @@ export function initAppI18n(i18n: I18nService): () => Promise<void> {
     ExpenseFormModalComponent,
     ExpenseDataTableComponent,
     AdminExpenseDataTableComponent,
+    AdminBudgetUpdateComponent,
     TranslatePipe
   ],
   imports: [

@@ -422,6 +422,13 @@
             <mat-icon>add</mat-icon>
             {{ 'admin.addBudget' | translate }}
           </button>
+
+          <button mat-stroked-button color="primary" type="button" class="action-btn" (click)="copyToNextMonth()" [disabled]="isCopyingBudget">
+  <mat-icon>content_copy</mat-icon>
+  {{ isCopyingBudget ? 'Copying...' : 'Copy to Next Month' }}
+</button>
+
+
         </div>
 
         <div class="main-section main-section--budgets">

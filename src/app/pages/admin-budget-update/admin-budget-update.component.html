@@ -1,0 +1,57 @@
+<div class="budget-container">
+
+  <div class="header">
+    <h2>Category Wise Budget</h2>
+    <p>Set monthly budget for each category</p>
+  </div>
+
+  <!-- Month & Year Selector -->
+  <div class="selectors">
+    <div class="select-group">
+      <label>Month</label>
+      <select [(ngModel)]="selectedMonth" (change)="onMonthYearChange()">
+        <option *ngFor="let m of months" [value]="m.value">{{ m.label }}</option>
+      </select>
+    </div>
+    <div class="select-group">
+      <label>Year</label>
+      <select [(ngModel)]="selectedYear" (change)="onMonthYearChange()">
+        <option *ngFor="let y of years" [value]="y">{{ y }}</option>
+      </select>
+    </div>
+  </div>
+
+  <!-- Success / Error Messages -->
+  <div class="success-msg" *ngIf="successMessage">✅ {{ successMessage }}</div>
+  <div class="error-msg" *ngIf="errorMessage">❌ {{ errorMessage }}</div>
+
+  <!-- Category Budget Inputs -->
+  <div class="budget-list">
+    <div class="budget-item" *ngFor="let item of budgetInputs">
+      <div class="category-name">
+        <span class="dot"></span>
+        {{ item.category_name | titlecase }}
+      </div>
+      <div class="amount-input">
+        <span class="rupee">₹</span>
+        <input
+          type="number"
+          [(ngModel)]="item.allocated_amount"
+          min="0"
+          placeholder="0"
+        />
+      </div>
+    </div>
+  </div>
+
+  <!-- Action Buttons -->
+  <div class="actions">
+    <button class="btn-save" (click)="saveBudgets()" [disabled]="isLoading">
+      {{ isLoading ? 'Saving...' : 'Save Budget' }}
+    </button>
+    <button class="btn-copy" (click)="copyToNextMonth()" [disabled]="isCopying">
+      {{ isCopying ? 'Copying...' : '📋 Copy to Next Month' }}
+    </button>
+  </div>
+
+</div>

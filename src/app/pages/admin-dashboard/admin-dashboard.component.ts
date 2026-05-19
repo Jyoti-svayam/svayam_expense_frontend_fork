@@ -23,6 +23,7 @@ import { ExpenseService } from 'src/app/core/services/expense.service';
 import { ChatService, replyTextFromChatJson } from 'src/app/core/services/chat.service';
 import { MetaService } from 'src/app/core/services/meta.service';
 import { ToastService } from 'src/app/core/services/toast.service';
+import { BudgetService } from 'src/app/core/services/budget.service';
 import { I18nService } from 'src/app/core/services/i18n.service';
 import {
   buildAdminExpenseViewConfigFromTableMeta,
@@ -91,6 +92,8 @@ export class AdminDashboardComponent implements OnInit, OnDestroy {
   summary: any;
   budgetDetails: any[] = [];
   categories: Category[] = [];
+
+  isCopyingBudget: boolean = false;
 
   activeSection: AdminSection = 'expenses';
   isAiSummaryOpen = false;
@@ -259,6 +262,7 @@ export class AdminDashboardComponent implements OnInit, OnDestroy {
     private readonly router: Router,
     private readonly route: ActivatedRoute,
     private readonly cdr: ChangeDetectorRef,
+    private readonly budgetService: BudgetService,
     @Inject(DOCUMENT) private readonly documentRef: Document,
     readonly i18n: I18nService
   ) {}
@@ -2256,5 +2260,21 @@ export class AdminDashboardComponent implements OnInit, OnDestroy {
     link.download = name;
     link.click();
     URL.revokeObjectURL(url);
+  }
+
+
+    copyToNextMonth(): void {
+    this.isCopyingBudget = true;
+    this.budgetService.copyBudgetToNextMonth().subscribe({
+      next: (res: any) => {
+        this.isCopyingBudget = false;
+        this.toastService.success(res.message || 'Budget copied successfully!');
+        this.loadBudgetDetails();
+      },
+      error: (err: any) => {
+        this.isCopyingBudget = false;
+        this.toastService.error(err?.error?.message || 'Something went wrong');
+      }
+    });
   }
 }

@@ -9,6 +9,8 @@ import { RegisterComponent } from './pages/auth/register/register.component';
 import { LandingComponent } from './pages/landing/landing.component';
 import { ProfileComponent } from './pages/profile/profile.component';
 import { UserDashboardComponent } from './pages/user-dashboard/user-dashboard.component';
+import { AdminBudgetUpdateComponent } from './pages/admin-budget-update/admin-budget-update.component';
+
 
 const routes: Routes = [
   { path: '', component: LandingComponent },
@@ -19,6 +21,7 @@ const routes: Routes = [
   { path: 'dashboard', component: UserDashboardComponent, canActivate: [AuthGuard] },
   { path: 'profile', component: ProfileComponent, canActivate: [AuthGuard] },
   { path: 'admin', redirectTo: 'admin/expenses', pathMatch: 'full' },
+  { path: 'admin/budget', component: AdminBudgetUpdateComponent, canActivate: [AuthGuard, AdminGuard] },
   { path: 'admin/:section', component: AdminDashboardComponent, canActivate: [AuthGuard, AdminGuard] },
   { path: '**', redirectTo: '' }
 ];
